@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerry Bot Cowabunga Report · Thu Dec 17, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Shrikhand&display=swap" rel="stylesheet">
+<!-- Design: Claude Design redesign 2026-10-15 (design/redesign-extracted.html). Placeholders filled by the 6:45a routine; see SITE.md. -->
+<style>
+  :root{
+    --sand:#F2E8D5; --paper:#FBF5EA; --ink:#22201C; --muted:#5B544A; --body:#4A443B;
+    --amber:#E9A23B; --orange:#DD6E2C; --rust:#B9442B; --teal:#12464F; --teal2:#3E6F76;
+    --mint:#CFE0DC; --line:#D8C9AE; --tan:#E4D6BD; --go:#1F7A6E;
+    --disp:'Shrikhand',Georgia,serif; --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{overflow-x:hidden}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  a{color:var(--rust)}
+  details summary::-webkit-details-marker{display:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .mono{font-family:var(--mono)}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--rust);text-transform:uppercase}
+  .wide{font-family:var(--sans);font-stretch:125%;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+  h2.disp{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.4vw,54px);line-height:1}
+
+  /* header + toggle */
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:22px}
+  .brandmark{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .wordmark{font-family:var(--disp);font-size:clamp(42px,7vw,76px);line-height:.9;color:var(--rust);letter-spacing:-.5px}
+  .bm-sub{display:flex;flex-direction:column;gap:3px;padding-bottom:6px}
+  .bm-sub .a{font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:3px}
+  .bm-sub .b{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted)}
+  .top-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:6px}
+  .dt{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .viewnav{display:flex;gap:4px;padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--sand)}
+  .viewnav a{display:flex;align-items:center;justify-content:center;min-height:40px;text-decoration:none;border-radius:999px;padding:8px 18px;
+    font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:2px;color:var(--ink);text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+  .viewnav a.on{background:var(--ink);color:var(--sand)}
+  .stripes{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+  .stripes i{display:block;height:9px}
+  .stripes i:nth-child(1),.fstripes i:nth-child(1){background:var(--amber)}
+  .stripes i:nth-child(2),.fstripes i:nth-child(2){background:var(--orange)}
+  .stripes i:nth-child(3),.fstripes i:nth-child(3){background:var(--rust)}
+  .stripes i:nth-child(4),.fstripes i:nth-child(4){background:var(--teal)}
+
+    color:#F2E8D5;background:rgba(34,32,28,.66);padding:3px 7px;border-radius:8px}
+
+  main{display:flex;flex-direction:column;gap:clamp(36px,6vw,56px);padding-bottom:40px}
+  .src-details{border-top:3px solid var(--ink);padding-top:14px}
+  .src-details summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--muted);min-height:32px}
+  .src-details .src{margin:12px 0 0;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--body);overflow-wrap:anywhere}
+
+  /* three-column foot (skip / gotchas / home stretch) */
+  .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+  .trio > div{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:6px solid var(--rust)}
+  .trio h3{margin:0;font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:3px;text-transform:uppercase;color:var(--rust)}
+  .trio p{margin:0;font-size:15px;line-height:1.55}
+  .trio .warn{border-top-color:var(--amber)} .trio .warn h3{color:#9A6A12}
+  .trio .home{border-top-color:var(--teal)} .trio .home h3{color:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chips span{padding:5px 10px;border-radius:999px;background:var(--teal);color:var(--sand);font-size:13px;font-weight:700}
+  .chips.not span{background:none;border:2px solid #C9BBA2;color:var(--muted);font-weight:400}
+  .chips.not span.lbl{border:0;padding:5px 2px;font-family:var(--mono);font-size:11px;letter-spacing:1px}
+
+  footer{padding-bottom:30px;display:flex;flex-direction:column;gap:12px}
+  .fstripes{display:flex;gap:4px} .fstripes i{flex:1;height:6px;display:block}
+  .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+  .frow .wm{font-family:var(--disp);font-size:26px;color:var(--rust)}
+  .frow .bn{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+
+  @media (max-width:560px){
+    .top{padding-top:14px}
+    .top-r{width:100%;justify-content:space-between}
+    .viewnav{flex:1;max-width:260px} .viewnav a{flex:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+  @media print{
+    @page{margin:0}
+    html,body{background:#F2E8D5}
+    body{padding:8mm 0 0}
+    .plan{break-inside:avoid;box-shadow:none}
+    .hero{grid-template-columns:1.25fr 1fr !important;padding-top:20px !important}
+    .water,.scrub .hd,.where h2{break-after:avoid}
+    .say{font-size:56px}
+    .maplink,.sharelink{display:none !important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important}
+    .spot,.near-card,article.day,.sbar,.teach,.quiver,.tcard{break-inside:avoid}
+    .src-details[open] summary ~ *, .src-details .src{display:block}
+  }
+  /* hero */
+  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,40px);align-items:center;padding-top:clamp(24px,5vw,44px)}
+  .hero-l{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .say{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(44px,7.4vw,92px);line-height:.98;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+  .whisper{margin:0;font-size:clamp(19px,2.2vw,26px);font-weight:600;line-height:1.3;max-width:32ch;text-wrap:pretty}
+  .whisper em{font-style:normal;color:var(--rust)}
+  .paddle{display:flex;align-items:stretch;border:3px solid var(--ink);border-radius:20px;overflow:hidden;align-self:flex-start;background:var(--paper);max-width:100%}
+  .paddle .l{padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:3px solid var(--ink);font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:2px}
+  .paddle .t{padding:6px 20px 10px;font-family:var(--disp);font-size:clamp(48px,7vw,84px);line-height:1;color:var(--orange);white-space:nowrap}
+  .paddle .r{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:var(--teal);color:var(--sand);min-width:0}
+  .paddle .r .k{font-family:var(--mono);font-size:11px;letter-spacing:1px}
+  .paddle .r .rec{font-weight:800;font-size:16px}
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .calls.hidden{display:none}
+  .call{border:3px solid var(--ink);border-radius:18px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:4px;min-width:0}
+  .call.go{background:var(--amber)}
+  .call .heat{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:2px;background:var(--ink);color:var(--amber);padding:3px 8px;border-radius:999px;text-transform:uppercase}
+  .call .big{font-family:var(--disp);font-size:22px;line-height:1.1}
+  .call .sec{margin:0;font-size:13px;color:var(--body)}
+  .spotbadge{position:absolute;left:-10px;bottom:28px;background:var(--rust);color:var(--sand);padding:10px 16px;border-radius:999px;border:3px solid var(--ink);
+    font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;transform:rotate(-4deg);max-width:90%}
+
+  /* what's in the water */
+  .water{background:var(--teal);color:var(--sand);border-radius:28px;padding:clamp(20px,3.5vw,40px);display:flex;flex-direction:column;gap:22px}
+  .water .hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+  .water h2{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.6vw,44px);color:var(--amber)}
+  .water .hd .k{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--mint);text-transform:uppercase}
+  .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+  .bars{display:contents}
+  .sbar{border:2px solid var(--teal2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .sbar .lab{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--mint);text-transform:uppercase}
+  .sbar .track{height:10px;border-radius:999px;background:rgba(242,232,213,.14);overflow:hidden}
+  .sbar .fill{height:100%;border-radius:999px;background:var(--amber);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+  .sbar .fill.wind{background:var(--orange)}
+  .sbar .fill.hint{opacity:.5}
+  .sbar .num{font-stretch:115%;font-weight:900;font-size:22px;line-height:1.1}
+  .roseb{border:2px solid var(--teal2);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;min-width:0}
+  .rose{width:76px;height:76px;flex:none;position:relative}
+  .rose svg{width:100%;height:100%;display:block}
+  .rose svg circle:first-of-type{fill:transparent;stroke:#F2E8D5;stroke-width:2}
+  .rose svg text{fill:#F2E8D5}
+  .rose svg line,.rose svg circle:nth-of-type(3){stroke:var(--orange);fill:var(--orange)}
+  .rose svg circle:last-of-type{fill:#F2E8D5}
+  .roseb .deg{font-stretch:115%;font-weight:900;font-size:26px;line-height:1.05}
+  .roseb .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--mint)}
+  .swmeta{margin:0;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--mint)}
+
+  /* tide scrub */
+  .scrub{display:flex;flex-direction:column;gap:18px}
+  .scrub .hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+  .tcard{border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--paper)}
+  .scrub-wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border-bottom:3px solid var(--ink)}
+  .swin{padding:10px 12px;background:#EFD2C2;border-right:2px solid var(--paper);min-width:0}
+  .swin:last-child{border-right:0}
+  .swin.on{background:#BFDCD3} .swin.meh{background:#F3DDA6}
+  .swin .k{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--body);text-transform:uppercase}
+  .swin .v{font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:2px;color:#7A2E2A}
+  .swin.on .v{color:var(--teal)} .swin.meh .v{color:#7A5A12}
+  .scrub-chart{position:relative;height:clamp(150px,26vw,260px);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px 0}
+  .scrub-chart svg{width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+  .scrub-chart svg path[fill^="url"]{fill:rgba(18,70,79,.16)}
+  .scrub-chart svg path[fill="none"]{stroke:var(--teal);stroke-width:3;vector-effect:non-scaling-stroke}
+  .scrub-chart #scrubPlayhead{stroke:var(--ink);stroke-width:3;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+  .scrub-chart #scrubDot{fill:var(--amber);stroke:var(--ink);stroke-width:1.5}
+  .scrub-chart line.print-marker,.print-marker{display:none}
+  .scrub-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:3px solid var(--ink)}
+  .scrub-read > *{padding:14px 18px;border-left:2px solid var(--tan);font-weight:700;font-size:15px;display:flex;align-items:center;min-width:0}
+  .scrub-read > :first-child{border-left:0}
+  .scrub-read .t{font-family:var(--disp);font-weight:400;font-size:30px}
+  .scrub-read .chip{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1;background:var(--rust);color:var(--sand)}
+  .scrub-read .chip.go{background:var(--teal)} .scrub-read .chip.meh{background:var(--amber);color:var(--ink)}
+  .scrub-slider{width:100%;accent-color:var(--rust);margin:0;min-height:32px}
+  .scrub-legend{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:12px}
+  .scrub-legend span{padding:7px 12px;border:2px solid var(--ink);border-radius:999px}
+  .scrub-legend span:last-child{background:var(--orange);border-color:var(--orange);font-weight:600}
+  .scrub-note{margin:0;font-size:15px;line-height:1.55;color:var(--body);max-width:75ch}
+
+  /* where it's working */
+  .where{display:flex;flex-direction:column;gap:0}
+  .where h2{margin-bottom:18px}
+  .spot{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:16px 4px;border-bottom:2px solid var(--line)}
+  .spot .n{font-family:var(--disp);font-size:34px;color:#8A8172;text-align:center;line-height:1}
+  .spot .name{font-weight:800;font-size:20px}
+  .spot .why{font-size:14px;line-height:1.45;color:var(--body);margin-top:3px}
+  .pill{padding:5px 11px;border-radius:999px;border:2px solid #8A8172;color:var(--muted);font-stretch:125%;font-weight:800;font-size:10px;letter-spacing:2px;white-space:nowrap}
+  .spot.best{border:3px solid var(--ink);border-radius:24px;background:var(--amber);padding:clamp(18px,3vw,30px);margin-bottom:8px;grid-template-columns:auto minmax(0,1fr) auto}
+  .spot.best .n{font-size:clamp(56px,8vw,96px);color:var(--ink)}
+  .spot.best .name{font-stretch:120%;font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1}
+  .spot.best .why{font-size:16px;line-height:1.5;color:var(--ink);margin-top:10px}
+  .spot.best .pill{background:var(--ink);color:var(--amber);border-color:var(--ink)}
+  .spot:nth-child(2) .n{color:var(--teal)} .spot:nth-child(2) .pill{background:var(--teal);border-color:var(--teal);color:var(--sand)}
+  .spot.skip .n{color:var(--rust)} .spot.skip .name{font-weight:500;font-size:15px;line-height:1.5}
+  .spot.skip .pill{background:var(--rust);border-color:var(--rust);color:var(--sand)}
+
+  /* quiver + ike */
+  .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+  .quiver{border:3px solid var(--ink);border-radius:24px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+  .quiver .band{background:var(--teal);color:var(--sand);padding:20px 24px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .quiver .band .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--amber)}
+  .quiver .band .rec{font-family:var(--disp);font-size:34px;line-height:1}
+  .quiver .band .wt{font-family:var(--mono);font-size:12px;letter-spacing:1px;border:2px solid var(--amber);border-radius:999px;padding:6px 12px;color:var(--amber)}
+  .quiver .body{padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+  .qv-name{font-family:var(--disp);font-size:26px;line-height:1.05}
+  .qv-why{margin:0;font-size:15px;line-height:1.5;color:var(--body)}
+  .qv-alts{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:2px solid var(--tan)}
+  .qv-alts .alt{font-size:14px;color:var(--muted)}
+  .qv-alts .alt.on{color:var(--ink);font-weight:800}
+  .teach{border:3px solid var(--ink);border-radius:24px;background:var(--rust);color:var(--sand);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+  .teach .okina{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:#F6D9A8;text-transform:uppercase}
+  .teach h2{margin:12px 0 0;font-family:var(--disp);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1;text-wrap:balance}
+  .teach p{margin:0;font-size:16px;line-height:1.55}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (max-width:560px){
+    .spot{grid-template-columns:36px minmax(0,1fr)} .spot .pill{grid-column:2;justify-self:start}
+    .spot.best{grid-template-columns:auto minmax(0,1fr)}
+    .scrub-read .t{font-size:24px}
+    .paddle .l{padding:12px}
+    .paddle .t{padding:6px 12px 8px}
+  }
+  @media print{
+    .scrub-slider{display:none !important}
+    .scrub-chart line.print-marker{display:inline;stroke:var(--go)}
+    .sbar .fill{transform:none !important}
+  }
+
+
+  /* Game plan card (replaces photo slot — Alec 2026-10-15: no photos) */
+  .plan{border:3px solid var(--ink);border-radius:24px;background:var(--teal);color:var(--sand);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px;box-shadow:8px 8px 0 var(--amber);min-width:0;margin:0 8px 12px 0}
+  /* inline Maps + Share links (GO bar removed — Alec 2026-10-17) */
+  .maplink{align-self:flex-start;margin-top:-6px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+  .sharelink{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--rust);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .plan .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--amber);text-transform:uppercase}
+  .plan .spot{font-family:var(--disp);font-size:clamp(30px,4vw,44px);line-height:1;padding:0;border:0;display:block}
+  .plan .row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline;border-top:2px solid var(--teal2);padding-top:10px}
+  .plan .row b{font-weight:800;font-size:16px;line-height:1.35}
+  .plan .tip{background:var(--amber);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.4}
+  .plan .note{margin:0;font-size:15px;line-height:1.5;color:var(--mint)}
+  .plan .note b{color:var(--sand)}
+  .plan .tl span{display:inline-block;margin:0 10px 2px 0;font-family:var(--mono);font-size:13px;font-weight:600}
+
+  /* 1–10 rating (rating.py, filled by finalize_page.py) */
+  .rating{display:flex;align-items:stretch;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--paper);max-width:560px}
+  .rating .rnum{background:var(--rc,#8A8172);color:var(--sand);font-family:var(--disp);font-size:clamp(64px,12vw,96px);line-height:1;padding:10px 18px 14px;display:flex;align-items:baseline;border-right:3px solid var(--ink)}
+  .rating .rnum span{font-family:var(--mono);font-size:14px;margin-left:2px;opacity:.85}
+  .rating .rtxt{padding:12px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+  .rating .rk{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted)}
+  .rating b{font-size:18px;line-height:1.25}
+  .rating .rmeter{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+  .rating .rmeter i{height:8px;border-radius:3px;background:var(--tan)}
+  .rating .rmeter i.on{background:var(--rc)}
+  .rating .rctx{font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--body)}
+  .rating.none .rnum{background:#8A8172}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandmark">
+      <div class="wordmark">Cowabunga</div>
+      <div class="bm-sub"><div class="a">SURF REPORT</div><div class="b">by GERRY BOT · NORTH PB</div></div>
+    </div>
+    <div class="top-r">
+      <div class="dt">Thu Dec 17, 2026</div>
+      <nav class="viewnav" aria-label="Brief view">
+        <a class="on" href="/" aria-current="page">Daily</a>
+        <a href="/weekly.html">Weekly</a>
+      </nav>
+    </div>
+  </header>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main>
+  <section class="hero" aria-label="Today's call">
+    <div class="hero-l">
+      <div class="kick">Today's call</div>
+      <div class="eyebrow">Gerry Bot Cowabunga Report · Thu Dec 17 · North PB</div>
+      <h1 class="say">The W swell jumped to 3 feet at 14 seconds and the wind is light.<br>PB north of pier by 7 on the Anvil twin: top of your comfort zone, and the bigger sets go over it.</h1>
+      <p class="whisper">SRF 4–7 ft, high rips, light E wind: <em>PB north of pier 6:45–9:30a, pick the shoulders</em></p>
+    
+      <div class="calls">
+      <div class="call go">
+        <div class="heat">LOCAL + BEST · one call</div>
+        <div class="big">PB north of pier · 6:45–9:30a</div>
+        <p class="sec">SRF 4–7 · Anvil twin · top of your comfort zone, bigger sets over it · also fine: Tourmaline (softer) · if you have 3 hours, Blacks (at or above your ceiling) · <a href="https://maps.google.com/?q=32.7968,-117.2579" target="_blank" rel="noopener">Maps ↗</a></p>
+      </div>
+    </div>
+      <div class="paddle">
+        <div class="l"><span>PADDLE</span><span>OUT BY</span></div>
+        <div class="t" id="paddleBy">6:45</div>
+        <div class="r"><div class="k">BOARD</div><div class="rec">Anvil twin</div><div class="k">70°F WATER</div></div>
+      </div>
+      <div class="rating" style="--rc:#1F7A6E" aria-label="Surf rating 7 out of 10"><div class="rnum">7<span>/10</span></div><div class="rtxt"><div class="rk">SURF RATING · GOOD · LIVE</div><b>Good — worth rearranging your morning</b><div class="rmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="rctx">capped by swell 3.0 ft · Better than 34% of 95 logged PB/La Jolla mornings since 09/12</div></div></div>
+    </div>
+    <aside class="plan" aria-label="Game plan">
+      <div class="k">Game plan · make the most of it</div>
+      <div class="spot">PB north of pier</div>
+      <a class="maplink" href="https://maps.google.com/?q=32.7968,-117.2579" target="_blank" rel="noopener">Open in Maps ↗</a>
+      <div class="row"><span class="k">Window</span><b id="gpWindow">6:45–9:30a · Anvil twin · 70°F</b></div>
+      <div class="row"><span class="k">Surf</span><b>SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it</b></div>
+      <div class="row"><span class="k">Tide</span><b class="tl"><span>H 4.2 @ 3:27a</span><span>L 2.2 @ 9:56a</span><span>H 3.1 @ 2:53p</span><span>L 1.3 @ 8:59p</span><span>obs 4.7 @ 5:48a</span></b></div>
+      <div class="tip">Watch the set cycle before you judge.</div>
+    </aside>
+  </section>
+
+  <section class="water" aria-label="What's in the water">
+    <div class="hd"><h2>What's in the water</h2><div class="k">SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it</div></div>
+    <div class="wgrid">
+      <div class="bars">
+      <div class="sbar">
+        <div class="lab">Ground</div>
+        <div class="track"><div class="fill" style="width:76%"></div></div>
+        <div class="num">SwH 3.0 ft · 14.3s W (280°)</div>
+      </div>
+      <div class="sbar">
+        <div class="lab">SW pulse</div>
+        <div class="track"><div class="fill" style="width:50%;opacity:.7"></div></div>
+        <div class="num">46225 SwH 2.0 ft · 15.4s SW (236°); PZZ740 SW 2 ft at 17s</div>
+      </div>
+      <div class="sbar">
+        <div class="lab">Wind sea</div>
+        <div class="track"><div class="fill wind" style="width:38%"></div></div>
+        <div class="num">WWH 2.3 ft · 7.1s WNW · Hs 3.6 ft (46258)</div>
+      </div>
+      </div>
+      <div class="roseb">
+        <div class="rose" aria-hidden="true"><svg viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="30" fill="#fff" stroke="rgba(10,31,51,.12)" stroke-width="1"/>
+        <circle cx="36" cy="36" r="22" fill="none" stroke="rgba(26,171,184,.25)" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="36" y="12" text-anchor="middle" font-size="7" fill="#5A7382" font-family="DM Mono,monospace">N</text>
+        <line x1="36" y1="36" x2="18.7" y2="26.0" stroke="#1AABB8" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="36" y1="36" x2="10.4" y2="31.5" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="10.4" cy="31.5" r="3.5" fill="#FF6B4A"/>
+        <circle cx="36" cy="36" r="2.5" fill="#0A1F33"/>
+      </svg></div>
+        <div><div class="k">FROM</div><div class="deg">W 280° swell<br>+ WNW wind sea</div></div>
+      </div>
+    </div>
+    <p class="swmeta">Buoy 46258 · Hs 3.6 ft · SwH 3.0 ft @ 14.3s W (280°) · 46225 SwH 2.0 ft @ 15.4s SW · wind sea 2.3 ft @ 7.1s · face 4–7 ft (NWS SRF SD) · light E AM, NW PM</p>
+  </section>
+
+  <section class="scrub" id="scrub" aria-label="Drag the tide">
+    <div class="hd">
+      <div><div class="kick">Drag across the day</div><h2 class="disp">Drag the tide</h2></div>
+    </div>
+    <div class="tcard">
+      <div class="scrub-wins"><div class="swin"><div class="k">6:45–7a · first light · PB north of pier · tide about 4.1 ft real, falling · light E wind</div><div class="v">GO</div></div>
+      <div class="swin on"><div class="k">7–9:30a · CALL · PB north of pier · tide about 3.3 to 4.1 ft real, draining · light E · SRF 4–7, top of your zone</div><div class="v">GO</div></div>
+      <div class="swin"><div class="k">9:30–11:30a · low turn about 3.3 ft real, hollower · calm to S 5 mph</div><div class="v">MEH</div></div>
+      <div class="swin"><div class="k">12–4:45p · high 3.1 ft table at 2:53p, about 4.2 ft real · W then NW wind</div><div class="v">SKIP</div></div>
+      <div class="swin"><div class="k">After sunset about 4:45p · L 1.3 ft table at 8:59p · dark</div><div class="v">SKIP</div></div></div>
+      <div class="scrub-chart">
+        <svg viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1AABB8" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#1AABB8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0.0,36.4 L15.7,23.4 L31.3,13.3 L47.0,8.0 L62.6,8.2 L78.3,13.4 L93.9,22.0 L109.6,31.6 L125.2,40.2 L140.9,45.8 L156.5,47.5 L172.2,45.5 L187.8,40.9 L203.5,35.6 L219.1,31.4 L234.8,30.1 L250.4,32.4 L266.1,38.3 L281.7,46.5 L297.4,55.0 L313.0,61.6 L328.7,64.0 L344.3,61.1 L360.0,52.7 L360,72 L0,72 Z" fill="url(#tg)"/>
+        <path d="M0.0,36.4 L15.7,23.4 L31.3,13.3 L47.0,8.0 L62.6,8.2 L78.3,13.4 L93.9,22.0 L109.6,31.6 L125.2,40.2 L140.9,45.8 L156.5,47.5 L172.2,45.5 L187.8,40.9 L203.5,35.6 L219.1,31.4 L234.8,30.1 L250.4,32.4 L266.1,38.3 L281.7,46.5 L297.4,55.0 L313.0,61.6 L328.7,64.0 L344.3,61.1 L360.0,52.7" fill="none" stroke="#1AABB8" stroke-width="2"/>
+        <line id="scrubPlayhead" x1="109.6" y1="4" x2="109.6" y2="68" stroke="#FF6B4A" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <circle id="scrubDot" cx="109.6" cy="31.6" r="3.5" fill="#FF6B4A"/>
+        <line class="print-marker" x1="109.6" y1="4" x2="109.6" y2="68" stroke="#2D8A6A" stroke-width="1.5" opacity=".7"/>
+      </svg>
+        <div class="print-marker" aria-hidden="true"></div>
+      </div>
+      <div class="scrub-read" id="scrubRead">
+        <span class="t" id="scrubTime">7:00a</span>
+        <span class="chip go" id="scrubWin">GO: PB north of pier. Tide about 4.1 ft real, draining toward the 9:56a low. Light E wind, W/WNW 13–14s groundswell. Anvil twin</span>
+        <span id="scrubTide">3.0 ft tide</span>
+        <span id="scrubWind">light E · LJAC1 + NWS hourly</span>
+        <span id="scrubFace">SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it</span>
+      </div>
+    </div>
+    <input class="scrub-slider" id="scrubSlider" type="range" min="0" max="23" step="1" value="7" aria-label="Scrub timeline hour">
+    <div class="scrub-legend"><span>H 4.2 @ 3:27a</span><span>L 2.2 @ 9:56a</span><span>H 3.1 @ 2:53p</span><span>L 1.3 @ 8:59p</span><span>obs 4.7 @ 5:48a</span></div>
+    <p class="scrub-note"><b style="color:var(--ink)">Paddle out at PB north of pier by 7 and surf till about 9:30, while the tide is still fuller and the wind light.</b> Table tides: H 4.2 @ 3:27a, L 2.2 @ 9:56a, H 3.1 @ 2:53p, L 1.3 @ 8:59p. The gauge read 4.7 ft at 5:48a, about 1.1 ft over the table (NWS SRF: observed tides 0.9 to 1.0 ft above predictions), so the morning low is really about 3.3 ft and the afternoon high about 4.2 ft. LJAC1: ESE to E 2 to 3 kt, gusts to 7, at 5:00 to 5:18a, pressure 1018.6 hPa. PZZ740 (12:44a): wind variable less than 10 kt, becoming NW 10 kt this afternoon; seas 3 ft; W 2 ft at 14s and SW 2 ft at 17s. NWS hourly: E 5 mph 6 to 8a, SE 5 at 9a, calm 10a, W 5 mph midday, NW 10 mph by 3p. Comfort: SwH 3.0 ft at 14s is just under your 3.5 ft at 14s ceiling, but SRF 4 to 7 ft with high rips means the bigger sets go over it.</p>
+  </section>
+
+  <section class="where" aria-label="Where it's working">
+    <h2 class="disp">Where it's working</h2>
+    <div class="spot best">
+      <div class="n">★</div>
+      <div>
+        <div class="name">LOCAL + BEST · PB north of pier · 6:45–9:30a · <a href="https://maps.google.com/?q=32.7968,-117.2579" target="_blank" rel="noopener">Maps ↗</a></div>
+        <div class="why">The W/WNW groundswell lines up with the pier-side bars, and the light E wind keeps it clean. Scorecard live 5:48a: PB north 0.98, ahead of PB Drive 0.85 and Tourmaline 0.74; still 0.98 at 7, 8 and 9a. 46258 at 5:26a: Hs 1.1 m (3.6 ft), SwH 0.9 m (3.0 ft) at 14.3s W (MWD 280°), up from SwH 0.6 m yesterday morning. LJAC1: light ESE to E 2 to 3 kt at 5:00 to 5:18a. NWS SRF 4 to 7 ft, HIGH rip risk, mixed SW 220° and W 280°. Tide about 4.1 ft real at 7a draining to about 3.3 ft real at the 9:56a low. Comfort: top of your zone, and the bigger sets will be over it, so sit wide, take the shoulders and let the closeout sets go. Also fine: Tourmaline, the softer bank, from about 8a as the tide drops into its range.</div>
+      </div>
+      <span class="pill">GO</span>
+    </div>
+    <div class="spot alt">
+      <div class="n">2</div>
+      <div>
+        <div class="name">If you have 3 hours · Blacks · ~7:30–10a · <a href="https://maps.google.com/?q=Torrey+Pines+Gliderport,+2800+Torrey+Pines+Scenic+Dr,+La+Jolla,+CA+92037" target="_blank" rel="noopener">Maps ↗</a></div>
+        <div class="why">Close second on paper: 0.93 live vs PB north 0.98, and 0.98 vs 0.98 at 7 to 9a, inside the 0.05 drive margin, so not the call. 46225 reads SwH 2.0 ft at 15.4s SW (1.9 to 2.2 ft at 13.3 to 18.2s overnight), and the canyon focuses that energy, so expect bigger, hollower sets than at home: at or above your ceiling. Gotchas: competitive crowd on the main peaks, steep Gliderport trail, heavy shorebreak and rips, unstable cliffs.</div>
+      </div>
+      <span class="pill">3 H</span>
+    </div>
+    <div class="spot skip">
+      <div class="n">·</div>
+      <div>
+        <div class="name">Skip</div>
+        <div class="why">Little Point: falling all morning until 9:56a (0.69, tide phase avoid), and it is a steep hollow left on SRF 4 to 7 ft: beyond the fish. PB Point 0.64 live, 0.97 to 0.98 at 8 to 9a on the drain, but it is a punchy reef at this size: above your comfort zone. Calumet 0.60 (tide high, W swell often blocked). PB Drive 0.85: its gotcha is closeouts on bigger long-period swell, so it is lumpier than PB north today. Sunset Cliffs, judged separately: Garbage and Abs are heavy reef on 4 to 7 ft with high rips, beyond the fish; Luscomb’s fast left too. OB Pier and Jetty: same big swell, closing out, no reason to drive. Scripps: punchy sandbars on W swell, extended only. The afternoon: NW wind from about 2p.</div>
+      </div>
+      <span class="pill">SKIP</span>
+    </div>
+  </section>
+
+  <section class="duo" aria-label="Quiver and ʻIke">
+    
+    <div class="quiver" aria-label="Quiver pick">
+      <div class="band"><div><div class="k">BOARD</div><div class="rec">Anvil twin</div></div><div class="wt">70°F</div></div>
+      <div class="body">
+        <div class="kick">Quiver</div>
+        <div class="qv-name">Anvil twin</div>
+        <p class="qv-why">Punchy 14s faces with SRF sets to 7 ft: no shortboard in the quiver, so the Anvil is the punchiest board. Sit a touch deeper, pump less, and let the biggest sets go.</p>
+        <div class="qv-alts"><span class="alt">TW wings · no, a log on 4 to 7 ft with high rips is a long swim</span></div>
+      </div>
+    </div>
+    <div class="teach">
+      <div><div class="okina">ʻIke · one thing to remember</div><h2>Watch the set cycle before you judge.</h2></div>
+      <p>Long-period swell arrives in groups: a handful of bigger waves, then a lull that can last 10 to 15 minutes. On a jump like today, from 2 ft to 3 ft on the buoy overnight, the lulls make it look smaller than it is. Spend 10 to 15 minutes watching from the sand, note where the biggest sets break and where the rips run, and paddle out in a lull.</p>
+    </div>
+  </section>
+
+  <section class="trio" aria-label="Skip, gotchas, home stretch">
+    <div><h3>Skip</h3><p>Little Point (falling through the morning, steep and hollow at this size). PB Point (punchy reef, above your comfort zone). Calumet (tide high, W blocked). Garbage, Abs and Luscomb’s (heavy reef on 4 to 7 ft). The afternoon (NW wind).</p></div>
+    <div class="warn"><h3>Gotchas</h3><p>HIGH rip current risk today (NWS SRF), with a High Surf Advisory starting 9 PM tonight through Sunday morning. The swell jumped overnight: 46258 SwH went from 2.0 ft yesterday to 3.0 ft. Watch a full set cycle from the sand before paddling out, and use a rip or the pier side to get out rather than the impact zone. Some sets will close out across the bar: let them go and pick the shoulders. The gauge runs about a foot over the table.</p></div>
+    <div class="home lockey" aria-label="Which spots are local">
+      <h3>Home stretch</h3>
+      <div class="chips"><span>PB north</span><span>Drive</span><span>Tourmo</span><span>PB Point</span><span>Calumet</span><span>Little Point</span></div>
+      <div class="chips not"><span class="lbl">NOT LOCAL</span><span>Cliffs</span><span>OB</span><span>Scripps</span><span>Blacks</span><span>North County</span></div>
+    </div>
+  </section>
+
+  <details class="src-details">
+    <summary>▸ THE FULL READOUT · SOURCES</summary>
+    <p class="src">NDBC 46258 SPEC 5:26a PST: Hs 1.1 m (3.6 ft), SwH 0.9 m (3.0 ft) @ 14.3s W, WWH 0.7 m (2.3 ft) @ 7.1s WNW, MWD 280°; 1:56a–4:56a reads SwH 0.8–1.0 m @ 13.3–18.2s WNW/W (one 18.2s SSW read at 1:56a) · NDBC 46225 SPEC 5:26a: Hs 0.8 m, SwH 0.6 m @ 15.4s SW, MWD 236°; 1:56a–4:56a SwH 0.6–0.7 m @ 13.3–18.2s · LJAC1 ESE–E (80–120°) 1.0–1.5 m/s, gusts 2.6–3.6 m/s, 5:06–5:18a PST, PRES 1018.6 hPa, WTMP 21.3°C · 46258 WTMP 21.4°C (70.5°F) · NOAA 9410230 WL 4.68 ft @ 5:48a PST (about +1.11 vs pred) · tides H 4.2/3:27a L 2.2/9:56a H 3.1/2:53p L 1.3/8:59p · NWS SRF SD (12:11a PST) TODAY 4–7 ft, HIGH rips, water 70–72°F, SW swell 220° + W swell 280°; FRI 6–8 ft, sets to 9; High Surf Advisory 9 PM Thu to 9 AM Sun · PZZ740 (12:44a PST) today variable &lt;10 kt becoming NW 10 kt PM, seas 3 ft, E 1 ft @ 4s + W 2 ft @ 14s + SW 2 ft @ 17s · NWS hourly PB: E 5 mph AM, NW 5–10 mph PM, sunny 72°F · sunrise about 6:45a, sunset about 4:45p · Surfline Premium not used · scorecard live: PB north 0.98, PB Drive 0.85, Tourmaline 0.74, Little Point 0.69, PB Point 0.64, Calumet 0.60, Blacks 0.93 (46225) · --at (SwH 3.0 ft @ 14s 270°, ESE 3 kt, +1.11 offset): 7a PB north 0.98, PB Point 0.87, Blacks 0.98; 9a PB north 0.98, PB Point 0.98, Blacks 0.98 · quiver_pick --spot pb-north-of-pier (punchy): Anvil twin (alt TW wings) · Cliffs, Abs, Luscomb’s, OB not in the scorecard</p>
+  </details>
+  </main>
+
+  <footer>
+    <div class="fstripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="frow"><div class="wm">Cowabunga</div><div class="bn brand">Gerry Bot Cowabunga Report · North PB · <button type="button" class="sharelink" id="shareBtn" data-share-text="Gerry Bot Cowabunga Report · Thu Dec 17 · PB north of pier 6:45-9:30a · W/WNW groundswell 3.0 ft at 14s, SRF 4-7 ft, HIGH rips, light E wind · Anvil twin, water 70F · top of your comfort zone, sets over it">Share</button></div></div>
+  </footer>
+</div>
+
+
+<script>
+(function(){
+  var SHARE_URL = "https://d2gwgujzd9dqcv.cloudfront.net/";
+  var HOURS = [{"h": 0, "tide": 2.754, "wind": "NE–E light overnight (LJAC1 / NWS grid)", "wind_src": "NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 1, "tide": 3.423, "wind": "NE–E light overnight (LJAC1 / NWS grid)", "wind_src": "NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 2, "tide": 3.939, "wind": "NE–E light overnight (LJAC1 / NWS grid)", "wind_src": "NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 3, "tide": 4.21, "wind": "NE–E light overnight (LJAC1 / NWS grid)", "wind_src": "NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 4, "tide": 4.198, "wind": "NE–E light overnight (LJAC1 / NWS grid)", "wind_src": "NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 5, "tide": 3.933, "wind": "ESE–E 2–3 kt, gusts to 7 (LJAC1 5:00–5:18a)", "wind_src": "LJAC1 obs", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 6, "tide": 3.496, "wind": "E about 5 mph, light offshore (NWS hourly)", "wind_src": "NWS hourly", "win": "First light (sunrise about 6:45a). Tide about 4.6 ft real, falling. Light E wind. Suit up", "wcls": "go", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 7, "tide": 3.001, "wind": "E about 5 mph, light offshore (NWS hourly)", "wind_src": "NWS hourly", "win": "GO: PB north of pier. Tide about 4.1 ft real, draining toward the 9:56a low. Light E wind, W/WNW 13–14s groundswell. Anvil twin", "wcls": "go", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 8, "tide": 2.564, "wind": "E about 5 mph, light offshore (NWS hourly)", "wind_src": "NWS hourly", "win": "GO: PB north of pier. Tide about 3.7 ft real, draining toward the 9:56a low. Light E wind, W/WNW 13–14s groundswell. Anvil twin", "wcls": "go", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 9, "tide": 2.278, "wind": "SE 5 mph then calm (NWS hourly)", "wind_src": "NWS hourly", "win": "GO: PB north of pier. Tide about 3.4 ft real, draining toward the 9:56a low. Light E wind, W/WNW 13–14s groundswell. Anvil twin", "wcls": "go", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 10, "tide": 2.19, "wind": "SE 5 mph then calm (NWS hourly)", "wind_src": "NWS hourly", "win": "Low turn about 3.3 ft real (L 2.2 table at 9:56a). Lower tide makes the bar hollower and the sets bigger. Wind calm to S 5 mph. Softer option only", "wcls": "meh", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 11, "tide": 2.291, "wind": "S 5 mph (NWS hourly)", "wind_src": "NWS hourly", "win": "Low turn about 3.4 ft real (L 2.2 table at 9:56a). Lower tide makes the bar hollower and the sets bigger. Wind calm to S 5 mph. Softer option only", "wcls": "meh", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 12, "tide": 2.524, "wind": "W 5 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Rising to about 3.6 ft real (H 3.1 table at 2:53p, about 4.2 real), W to NW wind filling in. Skip", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 13, "tide": 2.798, "wind": "W 5 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Rising to about 3.9 ft real (H 3.1 table at 2:53p, about 4.2 real), W to NW wind filling in. Skip", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 14, "tide": 3.011, "wind": "NW 5–10 kt filling in (PZZ740 / NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Rising to about 4.1 ft real (H 3.1 table at 2:53p, about 4.2 real), W to NW wind filling in. Skip", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 15, "tide": 3.08, "wind": "NW 5–10 kt filling in (PZZ740 / NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Rising to about 4.2 ft real (H 3.1 table at 2:53p, about 4.2 real), W to NW wind filling in. Skip", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 16, "tide": 2.96, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Last light (sunset about 4:45p), tide about 4.1 ft real. NW wind. Done", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 17, "tide": 2.659, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 18, "tide": 2.239, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 19, "tide": 1.803, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 20, "tide": 1.469, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 21, "tide": 1.344, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 22, "tide": 1.494, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}, {"h": 23, "tide": 1.923, "wind": "N about 10 mph (NWS hourly)", "wind_src": "PZZ740 + NWS hourly", "win": "Dark · rest", "wcls": "skip", "face": "SRF 4–7 ft · chest to head, bigger sets overhead · HIGH rips · top of your comfort zone, sets over it"}];
+  var slider = document.getElementById('scrubSlider');
+  var play = document.getElementById('scrubPlayhead');
+  function fmtHour(h){
+    var ap = h >= 12 ? 'p' : 'a';
+    var hr = h % 12; if (hr === 0) hr = 12;
+    return hr + ':00' + ap;
+  }
+  function apply(h){
+    var d = HOURS[h] || HOURS[0];
+    document.getElementById('scrubTime').textContent = fmtHour(h);
+    document.getElementById('scrubTide').textContent = d.tide.toFixed(1) + ' ft tide';
+    document.getElementById('scrubWind').textContent = d.wind + ' · ' + d.wind_src;
+    var w = document.getElementById('scrubWin');
+    w.textContent = d.win;
+    w.className = 'chip ' + d.wcls;
+    document.getElementById('scrubFace').textContent = d.face;
+    if (play) {
+      var x = (h / 23) * 360;
+      play.setAttribute('x1', x);
+      play.setAttribute('x2', x);
+      var dot = document.getElementById('scrubDot');
+      if (dot) {
+        dot.setAttribute('cx', x);
+        var mn = 1.344, mx = 4.21;
+        var y = 8 + (mx - d.tide) / (mx - mn) * 56;
+        dot.setAttribute('cy', y);
+      }
+    }
+  }
+  if (slider) {
+    slider.addEventListener('input', function(){ apply(+slider.value); });
+    apply(+slider.value);
+  }
+  var chart = document.querySelector('.scrub-chart');
+  function hourFromX(el, clientX){
+    var r = el.getBoundingClientRect();
+    if (!r.width) return 0;
+    var t = (clientX - r.left) / r.width;
+    return Math.max(0, Math.min(23, Math.round(t * 23)));
+  }
+  function setHour(h){
+    h = Math.max(0, Math.min(23, h|0));
+    if (slider) slider.value = String(h);
+    apply(h);
+  }
+  if (chart) {
+    chart.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      try { chart.setPointerCapture(e.pointerId); } catch (err) {}
+      setHour(hourFromX(chart, e.clientX));
+    });
+    chart.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'mouse' && !(e.buttons & 1)) return;
+      e.preventDefault();
+      setHour(hourFromX(chart, e.clientX));
+    });
+  }
+  var btn = document.getElementById('shareBtn');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var shareText = btn.getAttribute('data-share-text') || "Gerry Bot Cowabunga Report";
+      var data = {title: "Gerry Bot Cowabunga Report", text: shareText, url: SHARE_URL};
+      if (navigator.share) {
+        navigator.share(data).catch(function(){});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SHARE_URL).then(function(){
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = 'Share'; }, 1500);
+        });
+      } else {
+        prompt('Copy share URL', SHARE_URL);
+      }
+    });
+  }
+})();
+</script>
+<script>
+/* Fallback if finalize_page.py did not run (see SITE.md → Design 2026-10-15) */
+(function(){
+  var w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT),x; while((x=w.nextNode())){ if(x.nodeValue.indexOf('%%RATING_')>-1) x.nodeValue=x.nodeValue.replace(/%%RATING_[A-Z]+%%/g,''); }
+  var p=document.getElementById('paddleBy');
+  if(p && p.textContent.indexOf('%%')>-1){
+    var m=(document.getElementById('gpWindow')||{}).textContent||'';
+    var t=m.match(/(\d\d?)(?::(\d\d))?\s*([ap])?\s*[–-]/);
+    p.textContent=t?(t[1]+':'+(t[2]||'00')):'—';
+  }
+})();
+</script>
+</body>
+</html>
