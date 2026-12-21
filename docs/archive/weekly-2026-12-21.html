@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerry Bot Cowabunga Report · Weekly · Mon Dec 21 – Sun Dec 27, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Shrikhand&display=swap" rel="stylesheet">
+<!-- Design: Claude Design redesign 2026-10-15 (design/redesign-extracted.html). Placeholders filled by the 6:45a routine; see SITE.md. -->
+<style>
+  :root{
+    --sand:#F2E8D5; --paper:#FBF5EA; --ink:#22201C; --muted:#5B544A; --body:#4A443B;
+    --amber:#E9A23B; --orange:#DD6E2C; --rust:#B9442B; --teal:#12464F; --teal2:#3E6F76;
+    --mint:#CFE0DC; --line:#D8C9AE; --tan:#E4D6BD; --go:#1F7A6E;
+    --disp:'Shrikhand',Georgia,serif; --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{overflow-x:hidden}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  a{color:var(--rust)}
+  details summary::-webkit-details-marker{display:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .mono{font-family:var(--mono)}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--rust);text-transform:uppercase}
+  .wide{font-family:var(--sans);font-stretch:125%;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+  h2.disp{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.4vw,54px);line-height:1}
+
+  /* header + toggle */
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:22px}
+  .brandmark{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .wordmark{font-family:var(--disp);font-size:clamp(42px,7vw,76px);line-height:.9;color:var(--rust);letter-spacing:-.5px}
+  .bm-sub{display:flex;flex-direction:column;gap:3px;padding-bottom:6px}
+  .bm-sub .a{font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:3px}
+  .bm-sub .b{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted)}
+  .top-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:6px}
+  .dt{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .viewnav{display:flex;gap:4px;padding:4px;border:2px solid var(--ink);border-radius:999px;background:var(--sand)}
+  .viewnav a{display:flex;align-items:center;justify-content:center;min-height:40px;text-decoration:none;border-radius:999px;padding:8px 18px;
+    font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:2px;color:var(--ink);text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+  .viewnav a.on{background:var(--ink);color:var(--sand)}
+  .stripes{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+  .stripes i{display:block;height:9px}
+  .stripes i:nth-child(1),.fstripes i:nth-child(1){background:var(--amber)}
+  .stripes i:nth-child(2),.fstripes i:nth-child(2){background:var(--orange)}
+  .stripes i:nth-child(3),.fstripes i:nth-child(3){background:var(--rust)}
+  .stripes i:nth-child(4),.fstripes i:nth-child(4){background:var(--teal)}
+
+    color:#F2E8D5;background:rgba(34,32,28,.66);padding:3px 7px;border-radius:8px}
+
+  main{display:flex;flex-direction:column;gap:clamp(36px,6vw,56px);padding-bottom:40px}
+  .src-details{border-top:3px solid var(--ink);padding-top:14px}
+  .src-details summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--muted);min-height:32px}
+  .src-details .src{margin:12px 0 0;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--body);overflow-wrap:anywhere}
+
+  /* three-column foot (skip / gotchas / home stretch) */
+  .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+  .trio > div{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:6px solid var(--rust)}
+  .trio h3{margin:0;font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:3px;text-transform:uppercase;color:var(--rust)}
+  .trio p{margin:0;font-size:15px;line-height:1.55}
+  .trio .warn{border-top-color:var(--amber)} .trio .warn h3{color:#9A6A12}
+  .trio .home{border-top-color:var(--teal)} .trio .home h3{color:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chips span{padding:5px 10px;border-radius:999px;background:var(--teal);color:var(--sand);font-size:13px;font-weight:700}
+  .chips.not span{background:none;border:2px solid #C9BBA2;color:var(--muted);font-weight:400}
+  .chips.not span.lbl{border:0;padding:5px 2px;font-family:var(--mono);font-size:11px;letter-spacing:1px}
+
+  footer{padding-bottom:30px;display:flex;flex-direction:column;gap:12px}
+  .fstripes{display:flex;gap:4px} .fstripes i{flex:1;height:6px;display:block}
+  .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+  .frow .wm{font-family:var(--disp);font-size:26px;color:var(--rust)}
+  .frow .bn{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+
+
+  @media (max-width:560px){
+    .top{padding-top:14px}
+    .top-r{width:100%;justify-content:space-between}
+    .viewnav{flex:1;max-width:260px} .viewnav a{flex:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+  @media print{
+    @page{margin:0}
+    html,body{background:#F2E8D5}
+    body{padding:8mm 0 0}
+    .plan{break-inside:avoid;box-shadow:none}
+    .hero{grid-template-columns:1.25fr 1fr !important;padding-top:20px !important}
+    .water,.scrub .hd,.where h2{break-after:avoid}
+    .say{font-size:56px}
+    .maplink,.sharelink{display:none !important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important}
+    .spot,.near-card,article.day,.sbar,.teach,.quiver,.tcard{break-inside:avoid}
+    .src-details[open] summary ~ *, .src-details .src{display:block}
+  }
+  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,36px);align-items:center;padding-top:clamp(24px,5vw,44px)}
+  .hero-l{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .say{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(34px,6vw,78px);line-height:1;text-wrap:balance;overflow-wrap:anywhere}
+  .whisper{margin:0;font-size:17px;line-height:1.5;max-width:46ch;color:var(--body)}
+  .whisper em{font-style:normal;font-weight:800;color:var(--teal)}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:5px 10px;border-radius:999px;border:2px solid var(--ink);text-transform:uppercase}
+  .badge.live{background:var(--go);border-color:var(--go);color:var(--sand)}
+  .badge.fcst{background:var(--paper)}
+
+  .sec-h{break-after:avoid;margin:0 0 16px;font-family:var(--disp);font-weight:400;font-size:clamp(30px,4vw,50px);line-height:1}
+  .sec-h .hint{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);margin-left:8px;vertical-align:middle;text-transform:uppercase}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);margin:12px 0 0}
+  .legend span{display:flex;align-items:center;gap:6px} .legend i{width:10px;height:10px;border-radius:50%;display:block}
+
+  /* Next 5 days strip — 3+2 on phone, 5 across when wide */
+  .near-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .near-card{grid-column:span 2;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--paper);
+    border:3px solid var(--ink);border-radius:20px;padding:12px;min-width:0;-webkit-tap-highlight-color:transparent}
+  .near-card:nth-child(4){grid-column:2 / span 2}
+  .near-card:nth-child(5){grid-column:4 / span 2}
+  .near-card.today{background:var(--ink);color:var(--sand)}
+  .near-card.peak{background:var(--amber)}
+  .nc-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+  .nc-day{font-weight:900;font-size:15px} .nc-date{font-family:var(--mono);font-size:11px;opacity:.75}
+  .nc-flag{font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:999px;text-transform:uppercase;font-weight:600}
+  .nc-flag.live{background:var(--go);color:var(--sand)}
+  .nc-flag.fcst{border:1.5px solid currentColor}
+  .nc-bar-wrap{position:relative;height:88px;border-radius:10px;background:#EDE2CC;display:flex;align-items:flex-end;justify-content:center;padding:28px 30% 0}
+  .near-card.today .nc-bar-wrap{background:#3A3631}
+  .near-card.peak .nc-bar-wrap{background:#F3C77A}
+  .nc-bar{width:100%;height:calc(var(--sz,40) * 1%);min-height:6px;border-radius:6px 6px 0 0;background:var(--teal)}
+  .near-card.today .nc-bar{background:var(--amber)} .near-card.peak .nc-bar{background:var(--rust)}
+  .near-card.soft .nc-bar{background:#8A8172}
+  /* v12 2026-10-31: Blacks (or any drive spot) as a day's WHERE when it wins BEST OVERALL */
+  .near-card.drive{border-style:dashed;border-color:var(--teal)}
+  .nc-drive,.drive-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:999px;text-transform:uppercase;font-weight:600;background:var(--teal);color:var(--sand)}
+  article.day.drive{box-shadow:6px 6px 0 var(--teal)}
+  .nc-size{font-family:var(--disp);font-size:24px;line-height:1;white-space:nowrap}
+  .nc-size span{font-family:var(--mono);font-size:10px}
+  .nc-bar-wrap .nc-size{position:absolute;left:8px;top:5px;font-size:18px;z-index:1}
+  .nc-board{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600}
+  .nc-board .glyph{width:10px;height:10px;border-radius:3px;background:var(--rust)}
+  .nc-board.anvil .glyph{background:var(--teal)} .nc-board.tw .glyph,.nc-board.log .glyph{background:var(--amber)}
+  .nc-meta{margin:0;font-weight:800;font-size:13px;line-height:1.2}
+  .nc-when{font-size:12px;line-height:1.3;opacity:.8}
+  .nc-conf{display:flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+  .nc-conf i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;display:block}
+  .nc-conf.hi i{background:var(--go);opacity:1} .nc-conf.med i:nth-child(-n+2){background:var(--amber);opacity:1} .nc-conf.lo i:first-child{background:var(--rust);opacity:1}
+  .nc-conf .clbl{margin-left:3px}
+
+  /* home stretch */
+  .lockey{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:6px solid var(--teal)}
+  .lockey h3{margin:0;font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:3px;color:var(--teal)}
+
+  /* seven-day cards */
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+  article.day{border:3px solid var(--ink);border-radius:24px;background:var(--paper);padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+  article.day.today{box-shadow:6px 6px 0 var(--amber)}
+  article.day.peak{box-shadow:6px 6px 0 var(--rust)}
+  article.day.far{opacity:.82}
+  .day-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .day-name{font-family:var(--disp);font-size:32px;line-height:1} .day-date{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .day-spark{display:inline-block;width:40px;height:10px;border-radius:999px;background:var(--tan);margin-left:8px;overflow:hidden;vertical-align:middle}
+  .day-spark i{display:block;height:100%;width:calc(var(--sz,0) * 1%);background:var(--teal)}
+  .conf{padding:5px 11px;border-radius:999px;color:var(--sand);font-stretch:125%;font-weight:800;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--rust)}
+  .conf.hi{background:var(--go)} .conf.med{background:var(--amber);color:var(--ink)}
+  .call-line{font-size:clamp(16px,1.8vw,19px);font-weight:600;line-height:1.4}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .cell{background:var(--teal);color:var(--sand);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .cell .lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--amber);text-transform:uppercase}
+  .cell .val{font-weight:800;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+  .vibe{margin:0;font-family:var(--mono);font-size:12px;line-height:1.65;color:var(--body)}
+  .src-tag{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--rust);text-transform:uppercase}
+
+  .readhow{border:3px solid var(--ink);border-radius:24px;background:var(--amber);padding:clamp(18px,3vw,28px)}
+  .readhow summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;min-height:28px}
+  .readhow .note{margin:12px 0 0;font-size:15px;line-height:1.55}
+  .footnote{margin:0;font-size:15px;line-height:1.55;color:var(--body);max-width:80ch}
+  .footnote b{font-family:var(--disp);font-weight:400;font-size:22px;color:var(--ink);display:block;margin-bottom:4px}
+  @media (min-width:760px){
+    .near-strip{grid-template-columns:repeat(5,1fr)}
+    .near-card,.near-card:nth-child(4),.near-card:nth-child(5){grid-column:auto}
+  }
+  @media (max-width:480px){
+    .near-strip{gap:6px} .near-card{padding:8px;border-width:2px;border-radius:14px}
+    .nc-bar-wrap{height:70px;padding:22px 24% 0} .nc-bar-wrap .nc-size{font-size:14px;left:5px}
+    .nc-meta{font-size:11px} .nc-when{font-size:10px}
+    .grid3{gap:5px} .cell{padding:8px} .cell .val{font-size:12px} .cell .lbl{font-size:9px;letter-spacing:1px}
+  }
+
+
+  /* Game plan card (replaces photo slot — Alec 2026-10-15: no photos) */
+  .plan{border:3px solid var(--ink);border-radius:24px;background:var(--teal);color:var(--sand);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px;box-shadow:8px 8px 0 var(--amber);min-width:0;margin:0 8px 12px 0}
+  .plan .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--amber);text-transform:uppercase}
+  .plan .spot{font-family:var(--disp);font-size:clamp(30px,4vw,44px);line-height:1;padding:0;border:0;display:block}
+  .plan .row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline;border-top:2px solid var(--teal2);padding-top:10px}
+  .plan .row b{font-weight:800;font-size:16px;line-height:1.35}
+  .plan .tip{background:var(--amber);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.4}
+  .plan .note{margin:0;font-size:15px;line-height:1.5;color:var(--mint)}
+  .plan .note b{color:var(--sand)}
+  .plan .tl span{display:inline-block;margin:0 10px 2px 0;font-family:var(--mono);font-size:13px;font-weight:600}
+
+  /* 1–10 rating strip (rating.py, filled by finalize_page.py) */
+  .ratings .rhead{margin:-4px 0 12px;font-size:15px;line-height:1.45;color:var(--body)} .ratings .rhead b{color:var(--ink)}
+  .rstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .rday{border:3px solid var(--ink);border-radius:16px;background:var(--paper);padding:8px 6px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;min-width:0;position:relative}
+  .rday .rd{font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .rday .rt{font-family:var(--mono);font-size:8px;letter-spacing:1px;font-weight:600;padding:1px 5px;border-radius:999px;border:1.5px solid currentColor}
+  .rday .rn{font-family:var(--disp);font-size:clamp(26px,5vw,44px);line-height:1;color:var(--rc);white-space:nowrap}
+  .rday.fcst .rn{opacity:.78}
+  .rday .rb{font-family:var(--mono);font-size:8px;letter-spacing:1px;color:var(--muted)}
+  .rday .rw{font-size:10px;line-height:1.25;color:var(--body)}
+  .rday.best{background:var(--rc);color:var(--sand);box-shadow:4px 4px 0 var(--amber)}
+  .rday.best .rn,.rday.best .rb,.rday.best .rw{color:var(--sand);opacity:1}
+  .rday .rbadge{font-family:var(--mono);font-size:8px;letter-spacing:1px;font-weight:600;background:var(--amber);color:var(--ink);border-radius:999px;padding:2px 6px}
+  .rday.na{opacity:.6} .rday.na .rn{color:var(--muted)}
+  .rlegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .rlegend span{display:flex;align-items:center;gap:6px} .rlegend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--rc)}
+  @media (max-width:560px){
+    .rstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .rday .rw{display:none}
+  }
+  @media print{ .rday,.ratings{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandmark">
+      <div class="wordmark">Cowabunga</div>
+      <div class="bm-sub"><div class="a">SURF REPORT</div><div class="b">by GERRY BOT · NORTH PB</div></div>
+    </div>
+    <div class="top-r">
+      <div class="dt">Mon Dec 21 – Sun Dec 27, 2026</div>
+      <nav class="viewnav" aria-label="Brief view">
+        <a href="/">Daily</a>
+        <a class="on" href="/weekly.html" aria-current="page">Weekly</a>
+      </nav>
+    </div>
+  </header>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main>
+  <section class="hero" aria-label="Week ahead">
+    <div class="hero-l">
+      <div class="kick">Week ahead</div>
+      <div class="eyebrow">Gerry Bot Cowabunga Report · Weekly · North PB</div>
+      <h1 class="say">Gale Warning storm and High Surf Advisory blow out Mon–Tue (well above your comfort zone) — skip both and save your energy.<br>Then a dreamy three-day holiday run opens up: Wednesday’s NE offshore cleanup at PB north, a glassy Christmas Eve log day, and a 17-second W pulse on Christmas Day where Blacks is worth the drive.</h1>
+      <p class="whisper">Mon–Tue storm skip (Gale Warning + High Surf Advisory 4–8 sets 11, above ceiling). <em>Wed NE offshore cleanup: PB north ~9:30a–12p (Anvil).</em> Thu Christmas Eve: small glassy TW wings log. Fri Christmas: W 2 ft @ 17s + NE offshore — Blacks worth the drive (~3 h).</p>
+      <div class="badge-row">
+        <span class="badge fcst">FCST = forecast</span>
+        <span class="badge live">LIVE = buoy/tide</span>
+      </div>
+    </div>
+    <aside class="plan" aria-label="This week's plays">
+      <div class="k">This week · make the most of it</div>
+      <div class="spot">Mon · PB north (or skip)</div>
+      <div class="row"><span class="k">Today</span><b id="gpWindow">6:45–8:00a dawn-only or skip · Anvil twin · Gale Warning</b></div>
+      <p class="note"><b>Daily wins the day.</b> Weekly refreshes every morning with the Daily brief. Observed tides are running +1.1 to +1.3 ft above predictions with king highs (6.7–7.1 ft table) Tue–Fri and a Coastal Flood Watch Tue–Thu. Mon–Tue are above your ceiling; Wed–Fri drop right into your sweet spot.</p>
+    </aside>
+  </section>
+
+  <section class="ratings" aria-label="Surf rating by day"><h2 class="sec-h">Rating · 1–10</h2><p class="rhead"><b>Best: Wed · 6–7/10 (forecast) — up to “Good — worth rearranging your morning”.</b> Better than 32% of 99 logged PB/La Jolla mornings since 09/12. Forecast days show a range (lower confidence further out).</p><div class="rstrip"><div class="rday" style="--rc:#E9A23B"><div class="rd">Mon 21<span class="rt">LIVE</span></div><div class="rn">6</div><div class="rb">FUN</div><div class="rw">capped by tide outside window</div></div><div class="rday fcst" style="--rc:#E9A23B"><div class="rd">Tue 22<span class="rt">FCST</span></div><div class="rn">5–6</div><div class="rb">FUN</div><div class="rw">capped by offshore 20 kt</div></div><div class="rday best fcst" style="--rc:#1F7A6E"><div class="rd">Wed 23<span class="rt">FCST</span></div><div class="rn">6–7</div><div class="rb">GOOD</div><span class="rbadge">★ BEST</span><div class="rw">capped by 12s period</div></div><div class="rday fcst" style="--rc:#E9A23B"><div class="rd">Thu 24<span class="rt">FCST</span></div><div class="rn">3–5</div><div class="rb">FAIR</div><div class="rw">capped by swell 2.0 ft</div></div><div class="rday fcst" style="--rc:#E9A23B"><div class="rd">Fri 25<span class="rt">FCST</span></div><div class="rn">3–5</div><div class="rb">FAIR</div><div class="rw">capped by swell 2.0 ft</div></div><div class="rday na"><div class="rd">Sat 26<span class="rt">FCST</span></div><div class="rn">—</div><div class="rb">NO DATA</div><div class="rw">no marine forecast yet</div></div><div class="rday na"><div class="rd">Sun 27<span class="rt">FCST</span></div><div class="rn">—</div><div class="rb">NO DATA</div><div class="rw">no marine forecast yet</div></div></div><div class="rlegend" aria-label="Rating scale"><span style="--rc:#8A8172">1–2 flat/blown</span><span style="--rc:#B9442B">3–4 poor</span><span style="--rc:#E9A23B">5–6 fair/fun</span><span style="--rc:#1F7A6E">7–8 good</span><span style="--rc:#12464F">9–10 epic/rare</span></div></section>
+
+  <div>
+  <section class="near-viz" aria-label="Next 5 days at a glance">
+    <h2 class="sec-h">Next 5 days <span class="hint">tap a card for detail</span></h2>
+    <div class="near-strip">
+      <a class="near-card today peak" href="#day-mon">
+        <div class="nc-top">
+          <div><span class="nc-day">Mon</span> <span class="nc-date">21</span></div>
+          <span class="nc-flag live">LIVE</span>
+        </div>
+        <div class="nc-bar-wrap" title="LIVE: 46258 SwH 3.9 ft @ 12.5s WNW · Gale Warning W 25-30 kt · SRF 3-6 AM building 4-8 sets 10-11 PM · ABOVE ceiling">
+          <div class="nc-bar" style="--sz:100" aria-hidden="true"></div>
+          <div class="nc-size">4–8<span>′ sets 11</span></div>
+        </div>
+        <div class="nc-board skip"><span class="glyph" aria-hidden="true"></span>Skip / dawn</div>
+        <p class="nc-meta">PB north · storm</p>
+        <div class="nc-when">6:45–8a or skip</div>
+        <div class="nc-conf hi" title="High confidence" aria-label="Confidence high"><i></i><i></i><i></i><span class="clbl">hi</span></div>
+      </a>
+      <a class="near-card peak" href="#day-tue">
+        <div class="nc-top">
+          <div><span class="nc-day">Tue</span> <span class="nc-date">22</span></div>
+          <span class="nc-flag fcst">FCST</span>
+        </div>
+        <div class="nc-bar-wrap" title="High Surf Advisory thru 2p · SRF 4-7 ft · N 15-20 kt -> NW 10-15 kt · seas 9-12 subsiding 6-9 · ABOVE your ceiling">
+          <div class="nc-bar" style="--sz:100" aria-hidden="true"></div>
+          <div class="nc-size">4–7<span>′ seas 12</span></div>
+        </div>
+        <div class="nc-board skip"><span class="glyph" aria-hidden="true"></span>Skip</div>
+        <p class="nc-meta">Windy · skip</p>
+        <div class="nc-when">skip</div>
+        <div class="nc-conf hi" title="High confidence" aria-label="Confidence high"><i></i><i></i><i></i><span class="clbl">hi</span></div>
+      </a>
+      <a class="near-card soft" href="#day-wed">
+        <div class="nc-top">
+          <div><span class="nc-day">Wed</span> <span class="nc-date">23</span></div>
+          <span class="nc-flag fcst">FCST</span>
+        </div>
+        <div class="nc-bar-wrap" title="THE CLEANUP · NE 10 kt offshore AM -> variable · seas 3-5 ft · W 4 ft @ 12s + S 1 ft @ 13s · sweet spot">
+          <div class="nc-bar" style="--sz:83" aria-hidden="true"></div>
+          <div class="nc-size">3–5<span>′ seas</span></div>
+        </div>
+        <div class="nc-board anvil"><span class="glyph" aria-hidden="true"></span>Anvil</div>
+        <p class="nc-meta">PB north</p>
+        <div class="nc-when">~9:30a–12p</div>
+        <div class="nc-conf med" title="Medium confidence" aria-label="Confidence medium"><i></i><i></i><i></i><span class="clbl">med</span></div>
+      </a>
+      <a class="near-card soft" href="#day-thu">
+        <div class="nc-top">
+          <div><span class="nc-day">Thu</span> <span class="nc-date">24</span></div>
+          <span class="nc-flag fcst">FCST</span>
+        </div>
+        <div class="nc-bar-wrap" title="Christmas Eve · NE 10 kt AM -> variable · seas <=2 ft · W 2 ft @ 11s + SW 1 ft @ 14s · glassy log sweet spot">
+          <div class="nc-bar" style="--sz:33" aria-hidden="true"></div>
+          <div class="nc-size">≤2<span>′ seas</span></div>
+        </div>
+        <div class="nc-board log"><span class="glyph" aria-hidden="true"></span>TW wings</div>
+        <p class="nc-meta">Tourmaline</p>
+        <div class="nc-when">~10:30a–1p</div>
+        <div class="nc-conf med" title="Medium confidence" aria-label="Confidence medium"><i></i><i></i><i></i><span class="clbl">med</span></div>
+      </a>
+      <a class="near-card drive" href="#day-fri">
+        <div class="nc-top">
+          <div><span class="nc-day">Fri</span> <span class="nc-date">25</span></div>
+          <span class="nc-flag fcst">FCST</span>
+        </div>
+        <div class="nc-bar-wrap" title="Christmas Day · NE 10 kt AM · seas 3 ft · W 2 ft @ 17s + SW 1 ft @ 14s · Blacks 0.79-0.99 clearly beats LOCAL">
+          <div class="nc-bar" style="--sz:50" aria-hidden="true"></div>
+          <div class="nc-size">3<span>′ @ 17s</span></div>
+        </div>
+        <div class="nc-board anvil"><span class="glyph" aria-hidden="true"></span>Anvil</div>
+        <p class="nc-meta">Blacks ↗</p>
+        <div class="nc-when">~10:30a–1:30p</div>
+        <div class="nc-conf med" title="Medium confidence" aria-label="Confidence medium"><i></i><i></i><i></i><span class="clbl">med</span></div>
+      </a>
+    </div>
+  </section>
+  <div class="legend" aria-label="Confidence key"><span><i style="background:#1F7A6E"></i>HI</span><span><i style="background:#E9A23B"></i>MED</span><span><i style="background:#B9442B"></i>LO CONFIDENCE</span></div>
+  </div>
+
+  <section aria-label="Seven-day calls">
+    <h2 class="sec-h">Seven-day calls</h2>
+    <div class="days">
+  <article class="day near" id="day-mon">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Mon</span>
+        <span class="day-date"> · Dec 21</span>
+        <span class="day-spark" style="--sz:100" title="LIVE: Gale Warning, High Surf Advisory 3-6 AM -> 4-8 sets 10-11 PM, rain showers" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf hi">live · matches daily</span>
+    </div>
+    <div class="call-line">Storm day — best call is <b>skip</b>. Gale Warning (W 25–30 kt, tonight NW 25–30 kt gusts 40 kt, seas 11–14 ft), High Surf Advisory (SRF 3–6 ft AM building to 4–8 ft with local sets 10–11 ft PM), HIGH rips, Coastal Flood Advisory (7.5 ft real @ 5:48a, +1.24 ft surge), and morning rain showers. Above your comfort zone once the gale builds. Only if the front lags at first light: quick PB north sneak 6:45–8:00a on the Anvil twin, then get out.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">6:45–8:00a (or skip)</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">PB north (dawn-only)<br><small>storm skip once W gale hits · above ceiling</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">Anvil twin (or skip)</div></div>
+    </div>
+    <span class="src-tag">LIVE · 46258 SwH 3.9 ft @ 12.5s (DPD 15s) WNW · LJAC1 5 kt SSE @ 5:18a · tide H 6.27 @ 6:05a (obs 7.5 @ 5:48a), L −0.94 @ 1:33p · SRF 3–6 → 4–8 sets 10–11 · PZZ740 Gale Warning W 25–30 kt · scorer 0.83 PB north</span>
+  </article>
+  <article class="day near" id="day-tue">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Tue</span>
+        <span class="day-date"> · Dec 22</span>
+        <span class="day-spark" style="--sz:100" title="High Surf Advisory thru 2p · SRF 4-7 ft · N 15-20 kt -> NW 10-15 kt · seas 9-12 subsiding 6-9" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf hi">forecast · high</span>
+    </div>
+    <div class="call-line">Post-storm wind and big leftover surf — <b>skip (above your ceiling)</b>. High Surf Advisory holds through 2p (SRF 4–7 ft, HIGH rips), Small Craft Advisory all day, PZZ740 N 15–20 kt becoming NW 10–15 kt PM with seas 9–12 ft subsiding to 6–9 ft (NW 10 ft @ 12s → W 7 ft @ 12s). King high 6.7 ft @ 6:49a (+ Coastal Flood Watch) and still inside the 72h rain-runoff window. Wait 24 hours for Wednesday’s offshore cleanup.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">Skip</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">Stay dry<br><small>above your ceiling · windy + runoff</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">Skip</div></div>
+    </div>
+    <span class="src-tag">FORECAST · SRF Tue: 4–7 ft, HIGH rips, W 290° · PZZ740 Tue: N 15–20 kt → NW 10–15 kt, seas 9–12 → 6–9 ft, NW 10 ft @ 12s → W 7 ft @ 12s · NWS grid Sunny 60°F, N 10 mph · tide H 6.70 @ 6:49a, L −1.49 @ 2:17p · scorer 0.36 PB Point</span>
+  </article>
+  <article class="day near" id="day-wed">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Wed</span>
+        <span class="day-date"> · Dec 23</span>
+        <span class="day-spark" style="--sz:83" title="THE CLEANUP · NE 10 kt offshore AM -> variable · seas 3-5 ft · W 4 ft @ 12s" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf med">forecast · medium</span>
+    </div>
+    <div class="call-line"><b>The post-storm cleanup — right back in your sweet spot.</b> PZZ740 flips to NE 10 kt offshore in the morning becoming variable under 10 kt, seas 3–5 ft (W 4 ft @ 12s + S 1 ft @ 13s). Sunny 63°F. A 7.0 ft king high at 7:36a (Coastal Flood Watch) swamps dawn, so paddle out on the mid-morning drain (~9:30a–12p) at PB north of pier (scorer 0.91) on the Anvil twin. (Note: ~48h after Monday’s rain — check water clarity.)</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">~9:30a–12p</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">PB north of pier<br><small>NE offshore cleanup · sweet spot</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">Anvil twin</div></div>
+    </div>
+    <span class="src-tag">FORECAST · PZZ740 Wed: NE 10 kt AM → variable &lt;10 kt, seas 3–5 ft, W 4 ft @ 12s + S 1 ft @ 13s · NWS grid Sunny 63°F, NE 0–10 mph · tide H 7.00 @ 7:36a, L −1.80 @ 3:02p · scorer 0.91 PB north · quiver_pick: Anvil twin</span>
+  </article>
+  <article class="day near" id="day-thu">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Thu</span>
+        <span class="day-date"> · Dec 24</span>
+        <span class="day-spark" style="--sz:33" title="Christmas Eve · NE 10 kt AM, seas <=2 ft, W 2 ft @ 11s + SW 1 ft @ 14s" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf med">forecast · medium</span>
+    </div>
+    <div class="call-line">Christmas Eve glassy log session — dead center of your sweet spot. PZZ740 NE 10 kt in the morning becoming variable under 10 kt, seas 2 ft or less (W 2 ft @ 11s + SW 1 ft @ 14s). Mostly Sunny 65°F. Wait out the 7.1 ft king high at 8:23a for the late-morning drain (~10:30a–1p) and take the TW wings log to Tourmaline (or PB Drive/north) for clean, mellow rollers.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">~10:30a–1p</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">Tourmaline or PB north<br><small>small glassy log day · sweet spot</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">TW wings</div></div>
+    </div>
+    <span class="src-tag">FORECAST · PZZ740 Thu: NE 10 kt AM → variable &lt;10 kt, seas ≤2 ft, W 2 ft @ 11s + SW 1 ft @ 14s · NWS grid Mostly Sunny 65°F, NE 5–10 mph · tide H 7.10 @ 8:23a, L −1.88 @ 3:47p · quiver_pick: TW wings</span>
+  </article>
+  <article class="day near" id="day-fri">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Fri</span>
+        <span class="day-date"> · Dec 25</span>
+        <span class="day-spark" style="--sz:50" title="Christmas Day · Blacks worth the drive · NE 10 kt AM · W 2 ft @ 17s + SW 1 ft @ 14s" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf med">forecast · medium</span>
+    </div>
+    <div class="call-line"><b>Christmas Day canyon special — Blacks is worth the drive (~3 h).</b> Fresh long-period W 2 ft @ 17s + SW 1 ft @ 14s crosses into the canyon under NE 10 kt morning offshore wind (Sunny 67°F, seas 3 ft). Scorecard gives Blacks 0.79–0.99, clearly beating local PB Point (0.60) and PB north (0.65) — and at 2 ft @ 17s it stays right in your waist-to-chest-plus Anvil twin range (not over your ceiling). Wait past the 6.95 ft king high at 9:11a for the late-morning drain (~10:30a–1:30p); mind the Gliderport hike, holiday crowd, and canyon rips.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">~10:30a–1:30p</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">Blacks (worth the drive · ~3 h)<br><small>LOCAL alt: PB Point / PB north · <a href="https://maps.google.com/?q=Torrey+Pines+Gliderport,+2800+Torrey+Pines+Scenic+Dr,+La+Jolla,+CA+92037" target="_blank" rel="noopener">Maps ↗</a></small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">Anvil twin</div></div>
+    </div>
+    <span class="src-tag">FORECAST · PZZ740 Fri: NE 10 kt AM → NW PM, seas 3 ft, W 2 ft @ 17s + SW 1 ft @ 14s · NWS grid Sunny 67°F, NE 5–10 mph · tide H 6.95 @ 9:11a, L −1.72 @ 4:33p · scorer Blacks 0.79–0.99 vs LOCAL 0.60–0.65 · quiver_pick(--spot blacks): Anvil twin</span>
+  </article>
+  <article class="day far" id="day-sat">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Sat</span>
+        <span class="day-date"> · Dec 26</span>
+        <span class="day-spark" style="--sz:50" title="Fri night W 2 ft @ 15s + SW 1 ft @ 14s lingering · NE 5-10 mph, Sunny 69F" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf lo">forecast · low</span>
+    </div>
+    <div class="call-line">PZZ740 stops Friday night (still holding seas 3 ft, W 2 ft @ 15s + SW 1 ft @ 14s, light N/variable wind), and NWS grid calls Sunny 69°F with NE 5–10 mph wind. Looks like clean leftovers from Christmas’s long-period W pulse on the midday drain (~11:30a–2p) past the 6.5 ft high at 10:01a. Check Daily.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">~11:30a–2p</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">PB north or Tourmaline<br><small>clean leftovers · check Daily</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">Anvil twin</div></div>
+    </div>
+    <span class="src-tag">FORECAST · PZZ740 Fri night: N 10 kt → variable &lt;10, seas 3 ft, W 2 ft @ 15s + SW 1 ft @ 14s · NWS grid Sat: NE 5–10 mph, Sunny 69°F · tide H 6.54 @ 10:01a, L −1.35 @ 5:18p</span>
+  </article>
+  <article class="day far" id="day-sun">
+    <div class="day-top">
+      <div>
+        <span class="day-name">Sun</span>
+        <span class="day-date"> · Dec 27</span>
+        <span class="day-spark" style="--sz:25" title="Beyond PZZ740 wave detail · N 5-10 mph, Sunny 69F" aria-hidden="true"><i></i></span>
+      </div>
+      <span class="conf lo">forecast · low</span>
+    </div>
+    <div class="call-line">Beyond marine wave detail. NWS grid stays sunny and warm (69°F) with light N 5–10 mph wind, and a 5.9 ft high at 10:52a. Likely smaller, clean post-holiday rollers for the TW wings log on the midday drain — check the Daily.</div>
+    <div class="grid3">
+      <div class="cell"><div class="lbl">When</div><div class="val">~12–2:30p</div></div>
+      <div class="cell"><div class="lbl">Where</div><div class="val">Tourmaline or PB north<br><small>no marine wave detail yet · check Daily</small></div></div>
+      <div class="cell"><div class="lbl">Board</div><div class="val board">TW wings</div></div>
+    </div>
+    <span class="src-tag">FORECAST · Beyond PZZ740 wave detail · NWS grid Sun: N 5–10 mph, Sunny 69°F · tide H 5.89 @ 10:52a, L −0.82 @ 6:04p</span>
+  </article>
+    </div>
+  </section>
+
+  <section class="trio" aria-label="How to read and home stretch">
+    <details class="readhow">
+      <summary>▸ How to read · board logic</summary>
+      <p class="note"><b>Sources:</b> NWS SRF + PZZ740 + tide 9410230 + buoy trend — numbers quoted, never invented. Confidence drops past the first few days. Flip to <b>Daily</b> for the AM live call.<br><br><b>Boards:</b> Anvil twin = waist–chest, incl. punchier days · TW log = soft small / mush. Dual CALL only when BEST is outside LOCAL — e.g. <b>Blacks</b> (worth the drive, ~3 h) when it scores clearly above the local spots.</p>
+    </details>
+    <div class="home lockey" aria-label="Which spots are local">
+      <h3>Home stretch</h3>
+      <div class="chips"><span>PB north</span><span>Drive</span><span>Tourmo</span><span>PB Point</span><span>Calumet</span><span>Little Point</span></div>
+      <div class="chips not"><span class="lbl">DRIVE ONLY WHEN BEST</span><span>Cliffs</span><span>OB</span><span>Scripps</span><span>Blacks</span><span>North County</span></div>
+    </div>
+  </section>
+
+
+  <details class="src-details">
+    <summary>▸ SOURCES</summary>
+    <p class="src">FORECAST: NWS SRF SGX issued 1:44a PST Mon Dec 21 (SD coast: Mon 3–6 AM → 4–8 sets 10–11 PM, Tue 4–7 ft, HIGH rips, water 68–70°F, High Surf Advisory thru Tue 2p, Coastal Flood Advisory thru Tue 4a, Coastal Flood Watch Tue–Thu, obs tides +1.1–1.3 ft) · NWS CWF/PZZ740 issued 1:47a PST Mon Dec 21 (Gale Warning thru Tue AM, Small Craft Advisory Tue, wave detail thru Fri night) · NOAA CO-OPS 9410230 hi/lo predictions Dec 21–28 · NWS grid SGX PB wind/wx thru Sun Dec 27 · scorecard.py --at per day · LIVE trend: NDBC 46258.spec 1:56a–5:26a Mon PST (SwH 1.2–1.4 m @ 12.5–15.4s WNW) · 46225 SwH 3.3 ft @ 15s WNW · Surfline Premium not used · quiver_pick.py for BOARD labels</p>
+  </details>
+  </main>
+
+  <footer>
+    <div class="fstripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="frow"><div class="wm">Cowabunga</div><div class="bn brand">Gerry Bot Cowabunga Report · North PB</div></div>
+  </footer>
+</div>
+
+<script>
+/* Fallback if finalize_page.py did not run (see SITE.md → Design 2026-10-15) */
+(function(){
+  var w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT),x; while((x=w.nextNode())){ if(x.nodeValue.indexOf('%%RATING_')>-1) x.nodeValue=x.nodeValue.replace(/%%RATING_[A-Z]+%%/g,''); }
+  var p=document.getElementById('paddleBy');
+  if(p && p.textContent.indexOf('%%')>-1){
+    var m=(document.getElementById('gpWindow')||{}).textContent||'';
+    var t=m.match(/(\d\d?)(?::(\d\d))?\s*([ap])?\s*[–-]/);
+    p.textContent=t?(t[1]+':'+(t[2]||'00')):'—';
+  }
+})();
+</script>
+</body>
+</html>
